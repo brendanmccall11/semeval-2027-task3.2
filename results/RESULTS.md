@@ -57,6 +57,7 @@ The dictionary sense list is compared with the plain prompt scored in the same r
 | Option and cutoff chosen inside each fold | 0.7663 | every fold chose the single cutoff |
 | Qwen3-32B, same recipe, alone | 0.6548 | |
 | Qwen3-32B + average of 3, averaged | 0.7488 | rejected |
+| 5-seed Gemma 4 31B LoRA + XLM-RoBERTa-Large cross-encoder z-scored blend | 0.7738 | rejected |
 
 Average of 5 minus average of 3: +0.0114 (+0.0039 to +0.0200). Average of 5 minus no training: +0.0848 (+0.0325 to +0.1427).
 
@@ -105,3 +106,4 @@ Caveats:
 - **More training languages and Swedish dev training:** both lowered Swedish. Adding data mostly shifted the model's Yes/No balance rather than teaching anything that transfers to new words.
 - **Per-word cutoffs:** a word's average score tracks its true Yes share (for example exportera, 95% Yes, scores about +3.6; fröken, 6% Yes, about -2.8), so removing it throws away information.
 - **Qwen3-32B in the ensemble:** different enough from Gemma (correlation 0.816) but much weaker on historical Swedish (0.655 alone, below untrained Gemma), so it pulled the average down.
+- **XLM-RoBERTa-Large in the ensemble** like Qwen3 it was much weaker on historical Swedish alone (0.4703), and it pulled down the average (a weighted average, XLM being weighted from 0-30% and taking the highest).
